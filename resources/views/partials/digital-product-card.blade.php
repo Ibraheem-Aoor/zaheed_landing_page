@@ -24,14 +24,14 @@
         <div class="price-product">
             @if ($product->hasDiscount())
                 <div class="price-meta">
-                    <span class="price-old">{{ \App\Support\ProductCard::formatPrice($product->originalPrice) }} {{ $product->currency }}</span>
+                    <span class="price-old">{{ \App\Support\ProductCard::formatPrice($product->originalPrice) }} @include('partials.currency', ['code' => $product->currency])</span>
                     <span class="price-save">
                         <span class="bx bx-purchase-tag"></span>
-                        {{ __('general.sec_product.save') }} {{ \App\Support\ProductCard::formatPrice($product->savings()) }} {{ $product->currency }}
+                        {{ __('general.sec_product.save') }} {{ \App\Support\ProductCard::formatPrice($product->savings()) }} @include('partials.currency', ['code' => $product->currency])
                     </span>
                 </div>
             @endif
-            <div class="price-now">{{ \App\Support\ProductCard::formatPrice($product->finalPrice()) }} {{ $product->currency }}</div>
+            <div class="price-now">{{ \App\Support\ProductCard::formatPrice($product->finalPrice()) }} @include('partials.currency', ['code' => $product->currency])</div>
         </div>
     </div>
 </a>

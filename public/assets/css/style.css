@@ -1177,8 +1177,8 @@ a{
   min-width: 0;
   padding: 2px 10px;
   border-radius: 999px;
-  background: rgba(255, 0, 0, 0.08);
-  color: var(--main, #F00);
+  background: rgba(20, 174, 92, 0.12); /* app green #14ae5c, tinted */
+  color: #0E8A47; /* darker shade of the app green for readable text */
   font-family: Urbanist;
   font-size: 13px;
   font-weight: 700;
@@ -1264,6 +1264,15 @@ min-width: 70px;
   overflow: hidden;
   text-overflow: ellipsis;
   overflow-wrap: anywhere;
+}
+
+/* Official Saudi Riyal symbol (Arabic locale); scales with and takes the colour of its text */
+.sar-symbol{
+  display: inline-block;
+  width: auto;
+  height: 0.8em;
+  vertical-align: -0.05em;
+  flex-shrink: 0;
 }
 
 /* Product cards are links (our products -> app download, affiliate -> partner site) */
