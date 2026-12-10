@@ -62,6 +62,12 @@ class ProductCatalog
                 ->get();
         });
 
-        return $products->map(fn (AffiliateProduct $product) => ProductCard::fromAffiliate($product))->values();
+        // affiliate_url is rendered straight into href: only allow http(s) links
+        // (a "javascript:" URL in the shared DB would otherwise run on our page).
+        return $products
+            ->filter(fn (AffiliateProduct $product) => is_string($product->affiliate_url)
+                && preg_match('#^https?://[^\s]+$#i', trim($product->affiliate_url)) === 1)
+            ->map(fn (AffiliateProduct $product) => ProductCard::fromAffiliate($product))
+            ->values();
     }
 }

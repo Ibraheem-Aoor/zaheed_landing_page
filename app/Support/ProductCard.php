@@ -76,7 +76,7 @@ final class ProductCard
             listPrice: $discount ? $product->list_price : null,
             discountPercentage: $discount,
             currency: $product->currency ?: 'SAR',
-            url: $product->affiliate_url,
+            url: trim($product->affiliate_url),
             source: $product->source,
             priceUpdatedAt: $fresh ? $product->price_updated_at : null,
         );
