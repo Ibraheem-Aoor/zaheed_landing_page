@@ -1,0 +1,496 @@
+/* ============ "Request an offer" widget ============ */
+
+.offer-request{
+  margin-top: 56px;
+  scroll-margin-top: 110px; /* clear the sticky header when jumping to #request-offer */
+}
+.offer-request-card{
+  overflow: hidden;
+  border: 1px solid #E1E1E1;
+  border-radius: 24px;
+  background: #FFF;
+  box-shadow: 0 18px 48px rgba(24, 39, 75, 0.08);
+}
+
+/* ---- Intro column ---- */
+.offer-request-intro{
+  position: relative;
+  height: 100%;
+  padding: 44px 40px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 110% -10%, rgba(255, 0, 0, 0.14), transparent 45%),
+    radial-gradient(circle at -20% 120%, rgba(255, 0, 0, 0.08), transparent 45%),
+    #FFF7F7;
+}
+.offer-request-intro::after{
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  inset-inline-end: -80px;
+  bottom: -90px;
+  border: 28px solid rgba(255, 0, 0, 0.05);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.offer-request-eyebrow{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #FFF;
+  box-shadow: 0 4px 14px rgba(255, 0, 0, 0.10);
+  color: var(--main, #F00);
+  font-size: 14px;
+  font-weight: 700;
+}
+.offer-request-eyebrow .bx{
+  font-size: 18px;
+}
+.offer-request-intro h2{
+  margin: 18px 0 10px;
+  color: #211E1E;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 120%;
+}
+.offer-request-intro > p{
+  margin: 0 0 28px;
+  color: #636363;
+  font-size: 16px;
+  line-height: 160%;
+}
+.offer-request-steps{
+  position: relative;
+  z-index: 1;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.offer-request-steps li{
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding-bottom: 22px;
+}
+.offer-request-steps li:last-child{
+  padding-bottom: 0;
+}
+/* dotted line joining the step numbers */
+.offer-request-steps li:not(:last-child)::before{
+  content: "";
+  position: absolute;
+  top: 38px;
+  bottom: 4px;
+  inset-inline-start: 17px;
+  border-inline-start: 2px dashed rgba(255, 0, 0, 0.25);
+}
+.offer-request-step-num{
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--main, #F00);
+  box-shadow: 0 6px 14px rgba(255, 0, 0, 0.25);
+  color: #FFF;
+  font-size: 15px;
+  font-weight: 700;
+}
+.offer-request-steps strong{
+  display: block;
+  color: #211E1E;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.offer-request-steps li span:not(.offer-request-step-num){
+  display: block;
+  color: #636363;
+  font-size: 14px;
+  line-height: 150%;
+}
+.offer-request-free{
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #0E8A47;
+  font-size: 14px;
+  font-weight: 600;
+}
+.offer-request-free .bx{
+  font-size: 18px;
+}
+
+/* ---- Form column ---- */
+.offer-request-body{
+  padding: 40px;
+}
+.offer-request-hp{
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.or-field{
+  margin-bottom: 18px;
+}
+.or-field label,
+.or-contact legend{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: #211E1E;
+  font-size: 15px;
+  font-weight: 600;
+}
+.or-required{
+  color: var(--main, #F00);
+}
+.or-optional{
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #F2F2F2;
+  color: #8A8A8A;
+  font-size: 11px;
+  font-weight: 600;
+}
+.or-field input,
+.or-field textarea{
+  width: 100%;
+  border: 1px solid #E1E1E1;
+  border-radius: 12px;
+  background: #F8F8F8;
+  color: #211E1E;
+  font-size: 15px;
+  outline: none;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.or-field input{
+  height: 48px;
+  padding: 0 14px;
+}
+.or-field textarea{
+  min-height: 96px;
+  padding: 12px 14px;
+  line-height: 150%;
+  resize: vertical;
+}
+.or-field input::placeholder,
+.or-field textarea::placeholder{
+  color: #A5A5A5;
+}
+.or-field input:focus,
+.or-field textarea:focus{
+  border-color: var(--main, #F00);
+  background: #FFF;
+  box-shadow: 0 0 0 4px rgba(255, 0, 0, 0.08);
+}
+.or-field [aria-invalid="true"]{
+  border-color: #D92D20;
+  background: #FFF6F5;
+}
+.or-error{
+  margin-top: 6px;
+  color: #D92D20;
+  font-size: 13px;
+  font-weight: 500;
+}
+.or-error:empty{
+  display: none;
+}
+.or-error-general{
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #FFF1F0;
+}
+
+/* links repeater */
+.or-links{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.or-link-row{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.or-link-input{
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+/* links are always left-to-right, so the icon sits on the left in both languages */
+.or-link-input .bx{
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: #8A8A8A;
+  font-size: 18px;
+  pointer-events: none;
+}
+.or-field .or-link-input input{
+  padding-left: 40px;
+}
+/* URL / phone / email stay LTR even though the Arabic stylesheet forces rtl on everything */
+.or-field input[dir="ltr"]{
+  direction: ltr !important;
+}
+html[lang="ar"] .or-field input[type="tel"],
+html[lang="ar"] .or-field input[type="email"]{
+  text-align: right;
+}
+.or-link-remove{
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #E1E1E1;
+  border-radius: 12px;
+  background: #FFF;
+  color: #636363;
+  font-size: 22px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.or-link-remove:hover{
+  border-color: #D92D20;
+  color: #D92D20;
+}
+.or-link-remove[hidden]{
+  display: none;
+}
+.or-links-footer{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.or-links-footer small{
+  color: #8A8A8A;
+  font-size: 13px;
+}
+.or-link-add{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--main, #F00);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background .2s ease;
+}
+.or-link-add:hover{
+  background: rgba(255, 0, 0, 0.06);
+}
+.or-link-add[hidden]{
+  display: none;
+}
+
+/* contact group */
+.or-contact{
+  margin: 6px 0 0;
+  padding: 18px 18px 0;
+  border: 1px dashed #E1E1E1;
+  border-radius: 16px;
+}
+.or-contact legend{
+  float: none;
+  width: auto;
+  margin: 0 0 2px;
+  padding: 0;
+}
+.or-contact-hint{
+  margin: 0 0 14px;
+  color: #8A8A8A;
+  font-size: 13px;
+}
+.or-contact .or-field label{
+  font-size: 14px;
+}
+
+/* actions */
+.or-actions{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-top: 24px;
+}
+.or-submit{
+  min-width: 200px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--main, #F00);
+  box-shadow: 0 10px 24px rgba(255, 0, 0, 0.22);
+  color: #FFF;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.or-submit:hover:not(:disabled){
+  background: #D90000;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(255, 0, 0, 0.28);
+}
+.or-submit:disabled{
+  opacity: .8;
+  cursor: progress;
+}
+.or-submit-label,
+.or-submit-loading{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.or-submit .bx{
+  font-size: 20px;
+}
+.or-submit-loading,
+.is-sending .or-submit-label{
+  display: none;
+}
+.is-sending .or-submit-loading{
+  display: inline-flex;
+}
+.or-spinner{
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #FFF;
+  border-radius: 50%;
+  animation: or-spin .7s linear infinite;
+}
+@keyframes or-spin{
+  to{ transform: rotate(360deg); }
+}
+.or-privacy{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #8A8A8A;
+  font-size: 13px;
+}
+
+/* ---- Success state ---- */
+.offer-request-success{
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 12px;
+  text-align: center;
+  outline: none;
+  animation: or-pop .35s ease;
+}
+.offer-request-success[hidden]{
+  display: none;
+}
+.offer-request-success-icon{
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(20, 174, 92, 0.12);
+  box-shadow: 0 0 0 10px rgba(20, 174, 92, 0.06);
+  color: #0E8A47;
+  font-size: 44px;
+}
+.offer-request-success h3{
+  margin: 22px 0 8px;
+  color: #211E1E;
+  font-size: 26px;
+  font-weight: 700;
+}
+.offer-request-success p{
+  max-width: 380px;
+  margin: 0 0 24px;
+  color: #636363;
+  font-size: 16px;
+  line-height: 160%;
+}
+.or-again{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 22px;
+  border: 1px solid #E1E1E1;
+  border-radius: 12px;
+  background: #FFF;
+  color: #211E1E;
+  font-weight: 700;
+  transition: border-color .2s ease, color .2s ease;
+}
+.or-again:hover{
+  border-color: var(--main, #F00);
+  color: var(--main, #F00);
+}
+@keyframes or-pop{
+  from{ opacity: 0; transform: scale(.97); }
+  to{ opacity: 1; transform: none; }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 991.98px){
+  .offer-request-intro{
+    padding: 32px 28px 28px;
+  }
+  .offer-request-intro h2{
+    font-size: 28px;
+  }
+  .offer-request-body{
+    padding: 28px;
+  }
+}
+@media (max-width: 575.98px){
+  .offer-request{
+    margin-top: 40px;
+  }
+  .offer-request-card{
+    border-radius: 18px;
+  }
+  .offer-request-intro,
+  .offer-request-body{
+    padding: 24px 18px;
+  }
+  .offer-request-intro h2{
+    font-size: 24px;
+  }
+  .or-contact{
+    padding: 14px 14px 0;
+  }
+  .or-submit{
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .offer-request-success,
+  .or-spinner{
+    animation: none;
+  }
+}

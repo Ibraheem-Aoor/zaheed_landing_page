@@ -39,6 +39,27 @@
   font-size: 18px;
 }
 
+.products-hero-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: #211E1E;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(255, 0, 0, 0.35);
+  padding-bottom: 2px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.products-hero-link:hover{
+  color: var(--main, #F00);
+  border-color: var(--main, #F00);
+}
+.products-hero-link .bx{
+  font-size: 18px;
+}
+
 /* ---- Toolbar ---- */
 .products-listing{
   padding-bottom: 40px;
@@ -179,6 +200,13 @@ html[lang="ar"] .products-sort{
 .products-grid{
   margin-top: 4px;
 }
+/* cards in a row stretch to the same height; the price block stays at the bottom */
+.products-grid > [class*="col-"]{
+  display: flex;
+}
+.products-grid .box-product-card{
+  width: 100%;
+}
 
 /* ---- Pagination ---- */
 .products-pagination{
@@ -274,6 +302,24 @@ html[lang="ar"] .products-sort{
 .products-btn-light{
   background: #FFF;
   color: #211E1E;
+}
+.products-btn-primary{
+  background: var(--main, #F00);
+}
+.products-btn-primary:hover{
+  background: #211E1E;
+}
+.products-btn-outline{
+  border: 1px solid #E1E1E1;
+}
+.products-empty-actions{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+html{
+  scroll-behavior: smooth;
 }
 .products-btn-light:hover{
   background: #211E1E;

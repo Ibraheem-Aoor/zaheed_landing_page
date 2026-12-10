@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/css/boxicons.min.css"
         integrity="sha512-pVCM5+SN2+qwj36KonHToF2p1oIvoU3bsqxphdOIWMYmgr4ZqD3t5DjKvvetKhXGc/ZG5REYTT6ltKfExEei/Q=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="{{ asset('assets/css/products.css') }}?v=0.01" />
+    <link rel="stylesheet" href="{{ asset('assets/css/products.css') }}?v=0.03" />
 @endpush
 
 @section('content')
@@ -37,6 +37,10 @@
                 </span>
                 <h1>{{ __('general.products_page.title') }}</h1>
                 <p>{{ __('general.products_page.subtitle') }}</p>
+                <a href="#request-offer" class="products-hero-link">
+                    <span class="bx bx-search-alt"></span>{{ __('general.offer_request.hero_link') }}
+                    <span class="bx bx-down-arrow-alt"></span>
+                </a>
             </div>
         </section>
         <!-- --- End Products Hero -->
@@ -106,13 +110,22 @@
                         <span class="bx bx-search-alt"></span>
                         <h3>{{ __('general.products_page.empty_title') }}</h3>
                         <p>{{ __('general.products_page.empty_text') }}</p>
-                        @if ($search !== '' || $type !== 'all')
-                            <a href="{{ route('products.index') }}" class="products-btn">
-                                {{ __('general.products_page.clear_filters') }}
+                        <div class="products-empty-actions">
+                            <a href="#request-offer" class="products-btn products-btn-primary">
+                                <span class="bx bx-search-alt"></span>{{ __('general.offer_request.empty_cta') }}
                             </a>
-                        @endif
+                            @if ($search !== '' || $type !== 'all')
+                                <a href="{{ route('products.index') }}" class="products-btn products-btn-light products-btn-outline">
+                                    {{ __('general.products_page.clear_filters') }}
+                                </a>
+                            @endif
+                        </div>
                     </div>
                 @endif
+
+                <!-- --- Request an offer -->
+                {{-- prefilled with the search, so "no results" flows straight into a request --}}
+                @include('partials.offer-request', ['prefill' => $search])
 
                 <!-- --- App CTA -->
                 <div class="products-cta">

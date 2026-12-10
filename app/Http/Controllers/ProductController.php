@@ -33,8 +33,9 @@ class ProductController extends Controller
 
         $products = match ($sort) {
             'savings' => $products->sortByDesc(fn (ProductCard $p) => $p->savings()),
-            'price_asc' => $products->sortBy(fn (ProductCard $p) => $p->finalPrice()),
-            'price_desc' => $products->sortByDesc(fn (ProductCard $p) => $p->finalPrice()),
+            // products without a price (affiliate ones with no fresh price) always go last
+            'price_asc' => $products->sortBy(fn (ProductCard $p) => [$p->hasPrice() ? 0 : 1, $p->price ?? 0]),
+            'price_desc' => $products->sortBy(fn (ProductCard $p) => [$p->hasPrice() ? 0 : 1, -($p->price ?? 0)]),
             default => $products,
         };
         $products = $products->values();

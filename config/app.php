@@ -74,6 +74,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Main App (shared database)
+    |--------------------------------------------------------------------------
+    |
+    | main_app_url: base URL of the main Zaheed app, used to build URLs of files
+    | uploaded there (e.g. affiliate product images). Not this site's own domain.
+    | display_timezone: timezone used when showing times to visitors, such as
+    | the "price as of" time on affiliate products (stored in UTC).
+    |
+    */
+
+    'main_app_url' => env('MAIN_APP_URL', 'https://shop.zaheed.sa'),
+
+    'display_timezone' => env('DISPLAY_TIMEZONE', 'Asia/Riyadh'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------
     |
