@@ -229,6 +229,15 @@ return [
     ],
 
     'partner_registration' => [
+        'file_type' => 'The :attribute must be a PDF, JPG or PNG file.',
+        'file_size' => 'The :attribute must not be larger than 5 MB.',
+        'file_fields' => [
+            'commercial_no_file' => 'commercial register file',
+            'vat_no_file' => 'VAT certificate file',
+            'iban_file' => 'IBAN certificate file',
+            'other_file_1' => 'first additional file',
+            'other_file_2' => 'second additional file',
+        ],
         'attract_new_customers' => 'Attract New Customers',
         'business_size_message' => "Large, medium, or small business? You're at the right place!",
         'registration_title' => 'New Partner Registration',

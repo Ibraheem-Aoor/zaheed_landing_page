@@ -234,6 +234,15 @@ return [
 
 
     'partner_registration' => [
+        'file_type' => 'يجب أن يكون :attribute بصيغة PDF أو JPG أو PNG.',
+        'file_size' => 'يجب ألا يتجاوز حجم :attribute خمسة ميجابايت.',
+        'file_fields' => [
+            'commercial_no_file' => 'ملف السجل التجاري',
+            'vat_no_file' => 'ملف شهادة ضريبة القيمة المضافة',
+            'iban_file' => 'ملف شهادة الآيبان',
+            'other_file_1' => 'الملف الإضافي الأول',
+            'other_file_2' => 'الملف الإضافي الثاني',
+        ],
         'attract_new_customers' => 'جذب عملاء جدد',
         'business_size_message' => 'أعمال كبيرة أو متوسطة أو صغيرة؟ أنت في المكان المناسب!',
         'registration_title' => 'تسجيل شريك جديد',

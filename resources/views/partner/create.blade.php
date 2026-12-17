@@ -254,7 +254,7 @@
                                         <h6>
                                             <span>{{ __('general.partner_registration.browse_files_from_computer') }}</span>
                                         </h6>
-                                        <input required type="file" accept="jpg,png,web,jpeg" id="uploadImageOne"
+                                        <input required type="file" accept=".pdf,.jpg,.jpeg,.png" id="uploadImageOne"
                                             name="commercial_no_file" hidden />
                                     </div>
                                 </div>
@@ -272,7 +272,7 @@
                                         <h6>
                                             <span>{{ __('general.partner_registration.browse_files_from_computer') }}</span>
                                         </h6>
-                                        <input type="file" accept="jpg,png,web,jpeg" id="uploadImageTow"
+                                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="uploadImageTow"
                                             name="vat_no_file" hidden />
                                     </div>
                                 </div>
@@ -290,7 +290,7 @@
                                         <h6>
                                             <span>{{ __('general.partner_registration.browse_files_from_computer') }}</span>
                                         </h6>
-                                        <input type="file" accept="jpg,png,web,jpeg" id="uploadImageThree"
+                                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="uploadImageThree"
                                             name="iban_file" hidden />
                                     </div>
                                 </div>
@@ -308,7 +308,7 @@
                                         <h6>
                                             <span>{{ __('general.partner_registration.browse_files_from_computer') }}</span>
                                         </h6>
-                                        <input type="file" accept="jpg,png,web,jpeg" id="uploadImageFour"
+                                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="uploadImageFour"
                                             name="other_file_1" hidden />
                                     </div>
                                 </div>
@@ -326,7 +326,7 @@
                                         <h6>
                                             <span>{{ __('general.partner_registration.browse_files_from_computer') }}</span>
                                         </h6>
-                                        <input type="file" accept="jpg,png,web,jpeg" id="uploadImageFive"
+                                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="uploadImageFive"
                                             name="other_file_2" hidden />
                                     </div>
                                 </div>

@@ -11,16 +11,24 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/*
+ * Upload helpers.
+ * NEVER name stored files from client input (getClientOriginalName/getClientOriginalExtension):
+ * files live in the public disk, so a client-chosen ".php" name becomes executable code.
+ * hashName() = 40 random chars + the extension guessed from the file's real content type.
+ */
+
+/**
+ * Store an upload on the public disk and return "<path>/<random>.<ext>".
+ */
 function saveImage($path, $file)
 {
-    $filename = time() . '_' . mt_rand(111111 , 999999) . '.' . $file->getClientOriginalExtension();
-    $full_stored_image_path = Storage::disk('public')->putFileAs($path, $file, $filename);
-    return $full_stored_image_path;
+    return Storage::disk('public')->putFileAs($path, $file, $file->hashName());
 }
 
 function storeImage($path, $file)
 {
-    $imageName = Str::random() . '.' . $file->getClientOriginalExtension();
+    $imageName = $file->hashName();
     Storage::disk('public')->putFileAs($path, $file, $imageName);
     return $imageName;
 }
@@ -29,7 +37,7 @@ function editImage($path, $file, $oldImage)
 {
     deleteImage($oldImage);
 
-    $imageName = Str::random() . '.' . $file->getClientOriginalExtension();
+    $imageName = $file->hashName();
     Storage::disk('public')->putFileAs($path, $file, $imageName);
     return $imageName;
 }

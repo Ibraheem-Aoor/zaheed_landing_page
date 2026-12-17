@@ -1,0 +1,19 @@
+# Uploads are data, never code. This folder is served at /storage (public/storage symlink).
+
+# mod_php: turn the PHP engine off here. Wrapped so it can't cause a 500 under PHP-FPM.
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+
+# Drop any PHP handler mapping inherited from the server config.
+RemoveHandler .php .phtml .phar .php3 .php4 .php5 .php7 .php8 .pht .phps
+RemoveType .php .phtml .phar .php3 .php4 .php5 .php7 .php8 .pht .phps
+
+# Refuse to serve PHP-like files at all (works for mod_php and PHP-FPM alike).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule \.(php\d?|phtml|phar|pht|phps)(\.|$) - [F,NC,L]
+</IfModule>

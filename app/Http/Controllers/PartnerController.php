@@ -9,6 +9,9 @@ use App\Models\Category;
 use App\Models\City;
 use App\Models\PartnerApplication;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Throwable;
 
 class PartnerController extends Controller
@@ -25,15 +28,22 @@ class PartnerController extends Controller
     /**
      * Simplee Action to check partner form steps
      */
-    public function applyAsSeller(ApplyPartnerRequest $reqeust)
+    public function applyAsSeller(ApplyPartnerRequest $request)
     {
+        $files = [];
         try {
-            $files = $this->uploadFiles($reqeust);
-            $data = array_merge($reqeust->toArray(), $files);
+            $files = $this->uploadFiles($request);
+            // only validated fields: never mass-assign raw request input
+            $data = array_merge($request->safe()->except(ApplyPartnerRequest::FILE_FIELDS), $files);
             PartnerApplication::query()->create($data);
             $response = generateResponse(status: true, redirect: route('home'));
         } catch (Throwable $e) {
-            dd($e);
+            Log::error('Partner application failed', [
+                'exception' => $e,
+                'ip' => $request->ip(),
+            ]);
+            // don't leave orphan uploads behind when the application wasn't saved
+            Storage::disk('public')->delete(array_values($files));
             $response = generateResponse(status: false);
         }
         return response()->json($response);
@@ -41,14 +51,17 @@ class PartnerController extends Controller
 
 
     /**
-     * Upload Files Request.
+     * Store the validated upload fields only (any other file in the request is ignored).
+     * Returns [field => "partner_applications/<random>.<ext>"], the format the admin links rely on.
      */
-    protected function uploadFiles($reqeust): array
+    protected function uploadFiles(ApplyPartnerRequest $request): array
     {
-        $request_files  =   $reqeust->files;
         $files = [];
-        foreach ($request_files as $key => $file) {
-            $files[$key] = saveImage('partner_applications', $file);
+        foreach (ApplyPartnerRequest::FILE_FIELDS as $field) {
+            $file = $request->file($field);
+            if ($file instanceof UploadedFile && $file->isValid()) {
+                $files[$field] = saveImage('partner_applications', $file);
+            }
         }
         return $files;
     }
